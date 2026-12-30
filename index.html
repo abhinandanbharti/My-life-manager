@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>My Life Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#101b35;--blue:#315eea;--cyan:#67d5d0;--bg:#f4f6fb;--card:#fff;--ink:#17233b;--muted:#74809a;--line:#e6eaf2;--green:#16845b;--shadow:0 10px 30px #1b2a4a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#101b35,#203d79);color:#fff;padding:23px max(18px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#ffffff1c;display:grid;place-items:center;font-size:23px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#cbd7f2;font-size:12px}.datepill{font-size:12px;background:#ffffff18;border:1px solid #ffffff25;border-radius:30px;padding:9px 13px}
+.shell{max-width:1120px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:220px 1fr;gap:20px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content;box-shadow:var(--shadow);position:sticky;top:12px}
+nav button{display:flex;width:100%;align-items:center;gap:11px;text-align:left;border:0;background:transparent;color:#58647c;padding:12px;border-radius:11px;margin:2px 0;font:600 13px inherit;cursor:pointer}
+nav button.active{background:#edf2ff;color:var(--blue)}nav button span{width:20px;text-align:center;font-size:16px}
+main{min-width:0}.welcome{margin:2px 0 17px}.welcome h2{font-size:24px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:15px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:24px;margin:7px 0 2px}.stat small{font-size:11px;color:var(--muted)}
+.panel{padding:18px;margin-bottom:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel h3{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted);margin:4px 0 0}
+button,.btn{cursor:pointer}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;font-size:12px}.btn.light{background:#eef2ff;color:var(--blue)}.btn.outline{background:white;color:#52617b;border:1px solid var(--line)}.btn.red{background:#fff0f0;color:#c24141}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dce2ed;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none}input:focus,select:focus,textarea:focus{border-color:#8099f5;box-shadow:0 0 0 3px #315eea14}label{display:block;font-size:11px;font-weight:700;color:#65718a;margin:0 0 5px}.field{min-width:0}.formgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:9px;align-items:end}.routineform{display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:9px;align-items:end}
+.progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#315eea,#67d5d0);border-radius:20px}
+.rowitem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.rowitem .grow{flex:1;min-width:0}.rowitem strong{font-size:13px}.rowitem small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.rowitem input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+.actions{display:flex;gap:6px}.mini{padding:6px 9px;font-size:11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#52617b}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.routine-day{display:inline-flex;align-items:center;border-radius:8px;padding:5px 8px;background:#eef2ff;color:#315eea;font-size:10px;font-weight:700}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;color:#65718a;font-size:11px}.filters button.active{background:#edf2ff;color:var(--blue);border-color:#dce5ff}
+.notice{background:#f0f6ff;border:1px solid #dce8ff;color:#48618e;border-radius:12px;padding:11px 13px;font-size:11px;line-height:1.5}
+footer{text-align:center;color:#9aa3b5;font-size:11px;padding:15px}
+@media(max-width:760px){.shell{display:block;margin:13px auto}.shell nav{position:static;display:flex;overflow:auto;gap:4px;margin-bottom:14px;padding:7px}.shell nav button{width:auto;white-space:nowrap;padding:9px 11px;margin:0}.shell nav button span{display:none}.cards{grid-template-columns:repeat(2,1fr)}.formgrid,.routineform{grid-template-columns:1fr 1fr}.formgrid .wide,.routineform .wide{grid-column:1/-1}.formgrid button,.routineform button{width:100%}header{padding:17px}.datepill{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>My Life Manager</h1><p>Organise your day. Build your future.</p></div></div><div class="datepill" id="headerDate"></div></header>
+<div class="shell">
+<nav id="nav">
+<button class="active" data-page="dashboard"><span>▦</span>Dashboard</button>
+<button data-page="activities"><span>✓</span>Daily activities</button>
+<button data-page="routine"><span>◷</span>My routine</button>
+<button data-page="study"><span>▤</span>Study tracker</button>
+<button data-page="habits"><span>✧</span>Habits</button>
+<button data-page="goals"><span>⚑</span>Goals</button>
+<button data-page="exam"><span>◎</span>Exam tracker</button>
+<button data-page="reports"><span>▥</span>Reports & backup</button>
+</nav>
+<main>
+<section id="dashboard" class="page">
+<div class="welcome"><h2>Good day 👋</h2><p>A little progress every day adds up. Here's your overview.</p></div>
+<div class="cards">
+<div class="stat"><span class="label">Activities completed</span><strong id="dashActivities">0/0</strong><small>Today's checklist</small></div>
+<div class="stat"><span class="label">Study time today</span><strong id="dashStudy">0m</strong><small>From saved study entries</small></div>
+<div class="stat"><span class="label">Habits completed</span><strong id="dashHabits">0/0</strong><small>Today's habits</small></div>
+<div class="stat"><span class="label">Goals completed</span><strong id="dashGoals">0</strong><small>Keep moving forward</small></div>
+</div>
+<div class="panel"><div class="panelhead"><div><h3>Today's progress</h3><p class="sub">Your daily activity completion</p></div><strong id="percent">0%</strong></div><div class="progress"><i id="progressbar"></i></div></div>
+<div class="panel"><div class="panelhead"><div><h3>Today's focus</h3><p class="sub">A quick note to guide your day</p></div></div><textarea id="focusNote" rows="3" placeholder="Write your main priority for today..."></textarea><button class="btn" style="margin-top:9px" onclick="saveFocus()">Save focus</button></div>
+<div class="notice">Your information is saved in this browser on this device. Use Reports & backup to download a backup before changing phones or clearing browser data.</div>
+</section>
+<section id="activities" class="page hidden">
+<div class="welcome"><h2>Daily activities</h2><p>Add tasks and tick them off as you complete them.</p></div>
+<div class="panel"><div class="formgrid"><div class="field wide"><label>ACTIVITY</label><input id="activityName" placeholder="e.g. Revise one Science chapter"></div><div class="field"><label>CATEGORY</label><select id="activityCategory"><option>Study</option><option>Personal</option><option>Exercise</option><option>Family</option><option>Other</option></select></div><div class="field"><label>DATE</label><input id="activityDate" type="date"></div><button class="btn" onclick="addActivity()">Add activity</button></div></div>
+<div class="panel"><div class="panelhead"><h3>Activity list</h3><div class="filters" id="activityFilters"><button class="active" data-filter="all">All</button><button data-filter="open">Pending</button><button data-filter="done">Done</button></div></div><div id="activityList"></div></div>
+</section>
+<section id="routine" class="page hidden">
+<div class="welcome"><h2>My routine</h2><p>Your timetable is fully editable. Add, change or remove any routine item whenever your plan changes.</p></div>
+<div class="panel"><div class="panelhead"><div><h3 id="routineFormTitle">Add routine item</h3><p class="sub">Choose a day, time and what you plan to do.</p></div><button class="btn light hidden" id="cancelEdit" onclick="resetRoutineForm()">Cancel edit</button></div>
+<div class="routineform"><div class="field"><label>DAY</label><select id="routineDay"><option>Every day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>TIME</label><input id="routineTime" placeholder="e.g. 6:00–7:00 AM"></div><div class="field"><label>ACTIVITY / SUBJECT</label><input id="routineTask" placeholder="e.g. Mathematics revision"></div><button class="btn" id="routineSave" onclick="saveRoutine()">Add item</button></div></div>
+<div class="panel"><div class="topline"><h3>Weekly schedule</h3><div class="filters" id="routineFilters"><button class="active" data-day="All">All days</button><button data-day="Monday">Mon</button><button data-day="Tuesday">Tue</button><button data-day="Wednesday">Wed</button><button data-day="Thursday">Thu</button><button data-day="Friday">Fri</button><button data-day="Saturday">Sat</button><button data-day="Sunday">Sun</button></div></div><div id="routineList"></div></div>
+<div class="notice">Tip: If your school timing or study plan changes, use the Edit button beside that routine item. Your other saved items will stay unchanged.</div>
+</section>
+<section id="study" class="page hidden"><div class="welcome"><h2>Study tracker</h2><p>Record what you studied and how long you focused.</p></div><div class="panel"><div class="formgrid"><div class="field"><label>SUBJECT</label><select id="studySubject"><option>Mathematics</option><option>Science</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Other</option></select></div><div class="field wide"><label>TOPIC</label><input id="studyTopic" placeholder="Topic or chapter"></div><div class="field"><label>MINUTES</label><input id="studyMinutes" type="number" min="1" placeholder="45"></div><button class="btn" onclick="addStudy()">Save entry</button></div></div><div class="panel"><div class="panelhead"><h3>Recent study sessions</h3></div><div id="studyList"></div></div></section>
+<section id="habits" class="page hidden"><div class="welcome"><h2>Habits</h2><p>Build consistency with small daily actions.</p></div><div class="panel"><div class="formgrid"><div class="field wide"><label>NEW HABIT</label><input id="habitName" placeholder="e.g. Read for 20 minutes"></div><button class="btn" onclick="addHabit()">Add habit</button></div><div id="habitList"></div></div></section>
+<section id="goals" class="page hidden"><div class="welcome"><h2>Goals</h2><p>Keep your important targets visible and manageable.</p></div><div class="panel"><div class="formgrid"><div class="field wide"><label>GOAL</label><input id="goalName" placeholder="e.g. Complete Science revision"></div><div class="field"><label>TARGET DATE</label><input id="goalDate" type="date"></div><button class="btn" onclick="addGoal()">Add goal</button></div><div id="goalList"></div></div></section>
+<section id="exam" class="page hidden"><div class="welcome"><h2>Exam tracker</h2><p>Keep exam dates and practice results in one place.</p></div><div class="panel"><h3>Exam details</h3><div class="formgrid" style="margin-top:12px"><div class="field wide"><label>EXAM NAME</label><input id="examName" placeholder="e.g. CBSE Class 10 Board Exam"></div><div class="field"><label>EXAM DATE</label><input id="examDate" type="date"></div><button class="btn" onclick="saveExam()">Save exam</button></div><p id="examCountdown" class="sub"></p></div><div class="panel"><h3>Practice scores</h3><div class="formgrid" style="margin-top:12px"><div class="field wide"><label>TEST / SUBJECT</label><input id="testName" placeholder="e.g. Mathematics sample paper"></div><div class="field"><label>SCORE (%)</label><input id="testScore" type="number" min="0" max="100" placeholder="85"></div><button class="btn" onclick="addScore()">Save score</button></div><div id="scoreList"></div></div></section>
+<section id="reports" class="page hidden"><div class="welcome"><h2>Reports & backup</h2><p>Review your records and keep a copy of your data.</p></div><div class="panel"><h3>Overall summary</h3><div id="reportSummary"></div></div><div class="panel"><h3>Data backup</h3><p class="sub">Download your records as a JSON file. You can import that file later to restore them in this app.</p><button class="btn" onclick="exportData()">Download backup</button> <button class="btn light" onclick="document.getElementById('backupFile').click()">Import backup</button><input id="backupFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div></section>
+</main></div><footer>MY LIFE MANAGER · Your progress, organised.</footer>
+<script>
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
+let data;try{data=JSON.parse(localStorage.getItem('mlm_professional_v2')||'null')}catch(e){data=null}
+data=data||{activities:[],routine:[],study:[],habits:[],goals:[],scores:[],exam:{},focus:{}};
+data.activities??=[];data.routine??=[];data.study??=[];data.habits??=[];data.goals??=[];data.scores??=[];data.exam??={};data.focus??={};
+let editingRoutine=null,activityFilter='all',routineFilter='All';
+function persist(){localStorage.setItem('mlm_professional_v2',JSON.stringify(data))}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function nav(page){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==page));}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)nav(b.dataset.page)});
+$('headerDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('activityDate').value=today();$('focusNote').value=data.focus[today()]||'';
+function addActivity(){let name=$('activityName').value.trim();if(!name)return alert('Please enter an activity.');data.activities.push({id:Date.now(),name,category:$('activityCategory').value,date:$('activityDate').value||today(),done:false});$('activityName').value='';persist();render()}
+function toggleActivity(id){let x=data.activities.find(a=>a.id===id);if(x)x.done=!x.done;persist();render()}
+function deleteActivity(id){data.activities=data.activities.filter(x=>x.id!==id);persist();render()}
+$('activityFilters').onclick=e=>{let b=e.target.closest('button[data-filter]');if(!b)return;activityFilter=b.dataset.filter;$('activityFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderActivities()}
+function renderActivities(){let arr=data.activities.filter(x=>x.date===today()).filter(x=>activityFilter==='all'||(activityFilter==='done'?x.done:!x.done));$('activityList').innerHTML=arr.length?arr.map(x=>`<div class="rowitem"><input type="checkbox" ${x.done?'checked':''} onchange="toggleActivity(${x.id})"><div class="grow"><strong>${safe(x.name)}</strong><small>${safe(x.category)} · ${x.date}</small></div><button class="mini" onclick="deleteActivity(${x.id})">Delete</button></div>`).join(''):empty('No activities in this view yet.')}
+function saveRoutine(){let day=$('routineDay').value,time=$('routineTime').value.trim(),task=$('routineTask').value.trim();if(!time||!task)return alert('Please enter both time and activity.');if(editingRoutine!==null){let x=data.routine.find(x=>x.id===editingRoutine);if(x)Object.assign(x,{day,time,task})}else data.routine.push({id:Date.now(),day,time,task});persist();resetRoutineForm();renderRoutine()}
+function editRoutine(id){let x=data.routine.find(x=>x.id===id);if(!x)return;editingRoutine=id;$('routineDay').value=x.day;$('routineTime').value=x.time;$('routineTask').value=x.task;$('routineFormTitle').textContent='Edit routine item';$('routineSave').textContent='Save changes';$('cancelEdit').classList.remove('hidden');$('routineTime').focus();window.scrollTo({top:0,behavior:'smooth'})}
+function resetRoutineForm(){editingRoutine=null;$('routineDay').value='Every day';$('routineTime').value='';$('routineTask').value='';$('routineFormTitle').textContent='Add routine item';$('routineSave').textContent='Add item';$('cancelEdit').classList.add('hidden')}
+function deleteRoutine(id){if(confirm('Delete this routine item?')){data.routine=data.routine.filter(x=>x.id!==id);persist();renderRoutine()}}
+$('routineFilters').onclick=e=>{let b=e.target.closest('button[data-day]');if(!b)return;routineFilter=b.dataset.day;$('routineFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderRoutine()}
+function renderRoutine(){let days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let arr=data.routine.filter(x=>routineFilter==='All'||x.day==='Every day'||x.day===routineFilter).sort((a,b)=>a.time.localeCompare(b.time));$('routineList').innerHTML=arr.length?arr.map(x=>`<div class="rowitem"><span class="routine-day">${safe(x.day)}</span><div class="grow"><strong>${safe(x.task)}</strong><small>${safe(x.time)}</small></div><div class="actions"><button class="mini" onclick="editRoutine(${x.id})">Edit</button><button class="mini" onclick="deleteRoutine(${x.id})">Delete</button></div></div>`).join(''):empty('No routine items yet. Add your first item above.')}
+function addStudy(){let topic=$('studyTopic').value.trim(),minutes=Number($('studyMinutes').value);if(!topic||minutes<1)return alert('Enter a topic and a valid number of minutes.');data.study.unshift({id:Date.now(),subject:$('studySubject').value,topic,minutes,date:today()});$('studyTopic').value='';$('studyMinutes').value='';persist();render()}
+function addHabit(){let name=$('habitName').value.trim();if(!name)return;data.habits.push({id:Date.now(),name,days:{}});$('habitName').value='';persist();render()}
+function toggleHabit(id){let h=data.habits.find(x=>x.id===id);if(h)h.days[today()]=!h.days[today()];persist();render()}
+function deleteHabit(id){data.habits=data.habits.filter(x=>x.id!==id);persist();render()}
+function addGoal(){let name=$('goalName').value.trim();if(!name)return;data.goals.push({id:Date.now(),name,date:$('goalDate').value,done:false});$('goalName').value='';$('goalDate').value='';persist();render()}
+function toggleGoal(id){let x=data.goals.find(x=>x.id===id);if(x)x.done=!x.done;persist();render()}
+function deleteGoal(id){data.goals=data.goals.filter(x=>x.id!==id);persist();render()}
+function saveExam(){data.exam={name:$('examName').value.trim(),date:$('examDate').value};persist();render()}
+function addScore(){let name=$('testName').value.trim(),score=$('testScore').value;if(!name||score===''||Number(score)<0||Number(score)>100)return alert('Enter a test name and a score from 0 to 100.');data.scores.unshift({id:Date.now(),name,score:Number(score),date:today()});$('testName').value='';$('testScore').value='';persist();render()}
+function saveFocus(){data.focus[today()]=$('focusNote').value;persist();alert('Today's focus saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-life-manager-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=='object')throw 0;data={activities:d.activities||[],routine:d.routine||[],study:d.study||[],habits:d.habits||[],goals:d.goals||[],scores:d.scores||[],exam:d.exam||{},focus:d.focus||{}};persist();render();alert('Backup imported successfully.')}catch(err){alert('This file is not a valid My Life Manager backup.')}e.target.value=''};r.readAsText(f)}
+function render(){
+renderActivities();renderRoutine();
+let todays=data.activities.filter(x=>x.date===today()),done=todays.filter(x=>x.done).length,studyMin=data.study.filter(x=>x.date===today()).reduce((s,x)=>s+x.minutes,0),habDone=data.habits.filter(x=>x.days[today()]).length,goalsDone=data.goals.filter(x=>x.done).length,pct=todays.length?Math.round(done/todays.length*100):0;
+$('dashActivities').textContent=done+'/'+todays.length;$('dashStudy').textContent=studyMin>=60?Math.floor(studyMin/60)+'h '+studyMin%60+'m':studyMin+'m';$('dashHabits').textContent=habDone+'/'+data.habits.length;$('dashGoals').textContent=goalsDone;$('percent').textContent=pct+'%';$('progressbar').style.width=pct+'%';
+$('studyList').innerHTML=data.study.length?data.study.slice(0,30).map(x=>`<div class="rowitem"><div class="grow"><strong>${safe(x.subject)} — ${safe(x.topic)}</strong><small>${x.date} · ${x.minutes} minutes</small></div></div>`).join(''):empty('Your saved study sessions will appear here.');
+$('habitList').innerHTML=data.habits.length?data.habits.map(x=>`<div class="rowitem"><input type="checkbox" ${x.days[today()]?'checked':''} onchange="toggleHabit(${x.id})"><div class="grow"><strong>${safe(x.name)}</strong><small>${x.days[today()]?'Completed today':'Not checked today'}</small></div><button class="mini" onclick="deleteHabit(${x.id})">Delete</button></div>`).join(''):empty('Add a habit to start tracking it.');
+$('goalList').innerHTML=data.goals.length?data.goals.map(x=>`<div class="rowitem"><input type="checkbox" ${x.done?'checked':''} onchange="toggleGoal(${x.id})"><div class="grow"><strong>${safe(x.name)}</strong><small>${x.date?'Target: '+x.date:'No target date'} · ${x.done?'Completed':'In progress'}</small></div><button class="mini" onclick="deleteGoal(${x.id})">Delete</button></div>`).join(''):empty('Add a goal you want to work towards.');
+$('examName').value=data.exam.name||'';$('examDate').value=data.exam.date||'';if(data.exam.date){let days=Math.ceil((new Date(data.exam.date+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);$('examCountdown').textContent=days>=0?`${data.exam.name||'Your exam'} is in ${days} day(s).`:`Exam date was ${Math.abs(days)} day(s) ago.`}else $('examCountdown').textContent='Set your exam date to see the countdown.';
+$('scoreList').innerHTML=data.scores.length?data.scores.map(x=>`<div class="rowitem"><div class="grow"><strong>${safe(x.name)} — ${x.score}%</strong><small>${x.date}</small></div></div>`).join(''):empty('No practice scores recorded yet.');
+$('reportSummary').innerHTML=`<div class="rowitem"><div class="grow">Study sessions recorded</div><strong>${data.study.length}</strong></div><div class="rowitem"><div class="grow">Total study time recorded</div><strong>${data.study.reduce((s,x)=>s+x.minutes,0)} min</strong></div><div class="rowitem"><div class="grow">Routine items</div><strong>${data.routine.length}</strong></div><div class="rowitem"><div class="grow">Habits created</div><strong>${data.habits.length}</strong></div><div class="rowitem"><div class="grow">Goals completed</div><strong>${goalsDone}/${data.goals.length}</strong></div><div class="rowitem"><div class="grow">Practice scores saved</div><strong>${data.scores.length}</strong></div>`;
+}
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body></html>
