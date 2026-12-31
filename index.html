@@ -84,8 +84,20 @@ let editingRoutine=null,activityFilter='all',routineFilter='All';
 function persist(){localStorage.setItem('mlm_professional_v2',JSON.stringify(data))}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function empty(msg){return `<div class="empty">${msg}</div>`}
-function nav(page){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==page));}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)nav(b.dataset.page)});
+function showPage(page) {
+  document.querySelectorAll('#nav button').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === page);
+  });
+
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.toggle('hidden', section.id !== page);
+  });
+}
+
+document.getElementById('nav').addEventListener('click', event => {
+  const button = event.target.closest('button[data-page]');
+  if (button) showPage(button.dataset.page);
+});
 $('headerDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 $('activityDate').value=today();$('focusNote').value=data.focus[today()]||'';
 function addActivity(){let name=$('activityName').value.trim();if(!name)return alert('Please enter an activity.');data.activities.push({id:Date.now(),name,category:$('activityCategory').value,date:$('activityDate').value||today(),done:false});$('activityName').value='';persist();render()}
